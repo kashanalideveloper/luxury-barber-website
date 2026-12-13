@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C]">
+              <div className="shrink-0 w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C]">
                 <Scissors className="w-5 h-5" />
               </div>
               <div>

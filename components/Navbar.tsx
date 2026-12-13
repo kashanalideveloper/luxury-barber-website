@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Scissors, Menu, X, Phone, Calendar } from 'lucide-react';
 import { openWhatsAppDirect } from '@/utils/whatsapp';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,15 +64,20 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-[11px] xl:text-xs uppercase tracking-widest text-[#F5F2EB]/80 hover:text-[#C9A45C] transition-colors font-medium whitespace-nowrap"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-[11px] xl:text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap cursor-pointer ${
+                  isActive ? 'text-[#C9A45C] font-semibold underline underline-offset-4' : 'text-[#F5F2EB]/80 hover:text-[#C9A45C]'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Action Buttons & Mobile Menu Toggle */}
