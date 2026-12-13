@@ -90,7 +90,7 @@ export default function Home() {
             </div>
             <div className="relative h-[400px] sm:h-[450px] rounded-lg overflow-hidden border border-[#C9A45C]/20 shadow-2xl">
               <Image
-                src="https://images.unsplash.com/photo-1512864082155-eb65551390f7?q=80&w=800&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop"
                 alt="Barber grooming a client"
                 fill
                 className="object-cover"

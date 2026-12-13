@@ -21,7 +21,11 @@ export const metadata: Metadata = {
   title: "The Gentlemen's Club | Luxury Barbershop & Grooming",
   description: "Your Style. Your Signature. Our Craft. Premium luxury barbershop offering precision cuts, hot towel shaves, and bespoke grooming rituals.",
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' }
+    ],
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
   },
 };
 
