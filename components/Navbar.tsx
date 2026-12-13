@@ -24,7 +24,6 @@ export default function Navbar() {
     { name: 'Our Barbers', href: '/barbers' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Pricing', href: '/pricing' },
-    { name: 'Booking', href: '/booking' },
     { name: 'Contact', href: '/contact' },
     { name: 'FAQ', href: '/faq' },
   ];
