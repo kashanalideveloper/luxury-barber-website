@@ -46,7 +46,7 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-[#080808]/90 via-[#080808]/50 to-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex lg:grid lg:grid-cols-3 items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0 justify-start">
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C] group-hover:bg-[#C9A45C] group-hover:text-black transition-colors shrink-0">
