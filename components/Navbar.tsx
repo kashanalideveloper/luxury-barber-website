@@ -32,8 +32,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#C9A45C]/20 py-4 shadow-2xl'
-          : 'bg-gradient-to-b from-[#080808]/90 to-transparent py-6'
+          ? 'bg-[#080808]/98 backdrop-blur-md border-b border-zinc-800/80 py-4 shadow-2xl'
+          : 'bg-gradient-to-b from-[#080808]/90 via-[#080808]/50 to-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
