@@ -7,7 +7,7 @@ import { openWhatsAppDirect } from '@/utils/whatsapp';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] border-t border-[#C9A45C]/20 text-[#F5F2EB] pt-16 pb-12">
+    <footer className="bg-[#050505] border-t border-[#C9A45C]/20 text-[#F5F2EB] pt-12 pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Info */}
