@@ -94,7 +94,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => openWhatsAppDirect()}
-                  className="w-full mt-2 py-3 px-4 bg-[#C9A45C]/10 border border-[#C9A45C]/40 rounded text-xs font-bold uppercase tracking-widest text-[#C9A45C] hover:bg-[#C9A45C] hover:text-black transition-colors"
+                  className="w-full mt-2 py-3 px-4 bg-[#C9A45C]/10 border border-[#C9A45C]/40 rounded text-xs font-bold uppercase tracking-widest text-[#C9A45C] hover:bg-[#C9A45C] hover:text-black transition-colors cursor-pointer"
                 >
                   WhatsApp Concierge
                 </button>
@@ -107,9 +107,9 @@ export default function Footer() {
         <div className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-[#999999] gap-4">
           <p>© 2026 THE GENTLEMEN&apos;S CLUB. All Rights Reserved. Frontend Prototype.</p>
           <div className="flex gap-6">
-            <Link href="/faq" className="hover:text-[#C9A45C] transition-colors">Privacy Policy</Link>
-            <Link href="/faq" className="hover:text-[#C9A45C] transition-colors">Terms of Service</Link>
-            <Link href="/contact" className="hover:text-[#C9A45C] transition-colors">Support</Link>
+            <Link href="/privacy" className="hover:text-[#C9A45C] transition-colors cursor-pointer">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#C9A45C] transition-colors cursor-pointer">Terms of Service</Link>
+            <Link href="/contact" className="hover:text-[#C9A45C] transition-colors cursor-pointer">Support</Link>
           </div>
         </div>
       </div>

@@ -22,7 +22,7 @@ export default function AboutPage() {
       {/* Story Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="relative h-[450px] rounded-lg overflow-hidden border border-[#C9A45C]/30 shadow-2xl">
+          <div className="relative h-[350px] sm:h-[390px] rounded-lg overflow-hidden border border-[#C9A45C]/30 shadow-2xl">
             <Image
               src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop"
               alt="Barbershop interior"
