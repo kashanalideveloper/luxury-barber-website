@@ -44,14 +44,14 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-[#080808]/90 via-[#080808]/50 to-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex lg:grid lg:grid-cols-3 items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0 justify-start">
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C] group-hover:bg-[#C9A45C] group-hover:text-black transition-colors shrink-0">
             <Scissors className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <span className="font-serif text-base sm:text-xl lg:text-2xl font-bold tracking-widest text-[#F5F2EB] block whitespace-nowrap">
+            <span className="font-serif text-sm sm:text-base lg:text-lg font-bold tracking-widest text-[#F5F2EB] block whitespace-nowrap">
               THE GENTLEMEN&apos;S CLUB
             </span>
             <span className="text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] text-[#C9A45C] uppercase block whitespace-nowrap">
@@ -61,7 +61,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -73,32 +73,34 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
-          <button
-            onClick={() => openWhatsAppDirect()}
-            className="flex items-center gap-1.5 px-3 py-2 text-[11px] uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 transition-colors whitespace-nowrap"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span className="hidden xl:inline">WhatsApp</span>
-          </button>
-          <Link
-            href="/booking"
-            className="flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A] transition-colors shadow-lg shadow-[#C9A45C]/20 whitespace-nowrap"
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Book Now</span>
-          </Link>
-        </div>
+        {/* Action Buttons & Mobile Menu Toggle */}
+        <div className="flex items-center justify-end gap-3">
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={() => openWhatsAppDirect()}
+              className="flex items-center gap-1.5 px-3 py-2 text-[11px] uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">WhatsApp</span>
+            </button>
+            <Link
+              href="/booking"
+              className="flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A] transition-colors shadow-lg shadow-[#C9A45C]/20 whitespace-nowrap"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Now</span>
+            </Link>
+          </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden text-[#F5F2EB] p-2 focus:outline-none cursor-pointer"
-          aria-label="Toggle Menu"
-        >
-          <Menu className="w-6 h-6 text-[#C9A45C]" />
-        </button>
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden text-[#F5F2EB] p-2 focus:outline-none cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            <Menu className="w-6 h-6 text-[#C9A45C]" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Fullscreen Overlay from Right with Fade-in & Slide-in */}
