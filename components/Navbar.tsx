@@ -1,0 +1,132 @@
+'import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Scissors, Menu, X, Phone, Calendar } from 'lucide-react';
+import { openWhatsAppDirect } from '@/utils/whatsapp';
+
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Our Barbers', href: '/barbers' },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'Booking', href: '/booking' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'FAQ', href: '/faq' },
+  ];
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#C9A45C]/20 py-4 shadow-2xl'
+          : 'bg-gradient-to-b from-[#080808]/90 to-transparent py-6'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C] group-hover:bg-[#C9A45C] group-hover:text-black transition-colors">
+            <Scissors className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-[#F5F2EB] block">
+              THE GENTLEMEN&apos;S CLUB
+            </span>
+            <span className="text-[10px] tracking-[0.25em] text-[#C9A45C] uppercase block">
+              Luxury Barbershop
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              className="text-xs uppercase tracking-widest text-[#F5F2EB]/80 hover:text-[#C9A45C] transition-colors font-medium"
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Action Buttons */}
+        <div className="hidden sm:flex items-center gap-4">
+          <button
+            onClick={() => openWhatsAppDirect()}
+            className="flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 transition-colors"
+          >
+            <Phone className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </button>
+          <Link
+            href="/booking"
+            className="flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A] transition-colors shadow-lg shadow-[#C9A45C]/20"
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Book Now</span>
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden text-[#F5F2EB] p-2 focus:outline-none"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6 text-[#C9A45C]" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-[#080808]/98 border-b border-[#C9A45C]/20 px-6 py-6 shadow-2xl backdrop-blur-lg flex flex-col gap-4">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-sm uppercase tracking-widest text-[#F5F2EB] hover:text-[#C9A45C] py-2 border-b border-zinc-900 transition-colors font-medium"
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="flex flex-col sm:flex-row gap-3 pt-4">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openWhatsAppDirect();
+              }}
+              className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C]"
+            >
+              <Phone className="w-4 h-4" />
+              <span>WhatsApp Concierge</span>
+            </button>
+            <Link
+              href="/booking"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Book Appointment</span>
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
