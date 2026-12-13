@@ -86,48 +86,76 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden text-[#F5F2EB] p-2 focus:outline-none"
+          className="lg:hidden text-[#F5F2EB] p-2 focus:outline-none cursor-pointer"
           aria-label="Toggle Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6 text-[#C9A45C]" /> : <Menu className="w-6 h-6" />}
+          <Menu className="w-6 h-6 text-[#C9A45C]" />
         </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-[#080808]/98 border-b border-[#C9A45C]/20 px-6 py-6 shadow-2xl backdrop-blur-lg flex flex-col gap-4">
+      {/* Mobile Menu Fullscreen Overlay from Right with Fade-in & Slide-in */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 bg-[#080808]/98 backdrop-blur-2xl transition-all duration-300 ease-in-out flex flex-col justify-between px-8 py-10 ${
+          mobileMenuOpen ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-full pointer-events-none'
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C]">
+              <Scissors className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="font-serif text-lg font-bold tracking-widest text-[#F5F2EB] block">
+                THE GENTLEMEN&apos;S CLUB
+              </span>
+              <span className="text-[10px] tracking-[0.25em] text-[#C9A45C] uppercase block">
+                Luxury Barbershop
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={() => setMobileMenuOpen(false)}
+            className="text-[#C9A45C] p-2 focus:outline-none hover:rotate-90 transition-transform duration-300 cursor-pointer"
+            aria-label="Close Menu"
+          >
+            <X className="w-7 h-7" />
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-5 my-auto">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-sm uppercase tracking-widest text-[#F5F2EB] hover:text-[#C9A45C] py-2 border-b border-zinc-900 transition-colors font-medium"
+              className="font-serif text-2xl sm:text-3xl tracking-wider text-[#F5F2EB] hover:text-[#C9A45C] transition-colors"
             >
               {link.name}
             </Link>
           ))}
-          <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openWhatsAppDirect();
-              }}
-              className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C]"
-            >
-              <Phone className="w-4 h-4" />
-              <span>WhatsApp Concierge</span>
-            </button>
-            <Link
-              href="/booking"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Book Appointment</span>
-            </Link>
-          </div>
         </div>
-      )}
+
+        <div className="flex flex-col gap-3 pt-6 border-t border-zinc-800">
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openWhatsAppDirect();
+            }}
+            className="flex items-center justify-center gap-2 px-4 py-3.5 text-xs uppercase tracking-widest font-semibold border border-[#C9A45C]/50 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 cursor-pointer"
+          >
+            <Phone className="w-4 h-4" />
+            <span>WhatsApp Concierge</span>
+          </button>
+          <Link
+            href="/booking"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-center gap-2 px-4 py-3.5 text-xs uppercase tracking-widest font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A]"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Book Now</span>
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }
