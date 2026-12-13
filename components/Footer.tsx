@@ -105,7 +105,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-[#999999] gap-4">
-          <p>© {new Date().getFullYear()} THE GENTLEMEN&apos;S CLUB. All Rights Reserved. Frontend Prototype.</p>
+          <p>© 2026 THE GENTLEMEN&apos;S CLUB. All Rights Reserved. Frontend Prototype.</p>
           <div className="flex gap-6">
             <Link href="/faq" className="hover:text-[#C9A45C] transition-colors">Privacy Policy</Link>
             <Link href="/faq" className="hover:text-[#C9A45C] transition-colors">Terms of Service</Link>
