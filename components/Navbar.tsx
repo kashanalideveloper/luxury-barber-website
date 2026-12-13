@@ -39,27 +39,27 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C] group-hover:bg-[#C9A45C] group-hover:text-black transition-colors">
-            <Scissors className="w-5 h-5" />
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#C9A45C] flex items-center justify-center bg-[#111111] text-[#C9A45C] group-hover:bg-[#C9A45C] group-hover:text-black transition-colors shrink-0">
+            <Scissors className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-[#F5F2EB] block">
+            <span className="font-serif text-base sm:text-xl lg:text-2xl font-bold tracking-widest text-[#F5F2EB] block whitespace-nowrap">
               THE GENTLEMEN&apos;S CLUB
             </span>
-            <span className="text-[10px] tracking-[0.25em] text-[#C9A45C] uppercase block">
+            <span className="text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] text-[#C9A45C] uppercase block whitespace-nowrap">
               Luxury Barbershop
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-xs uppercase tracking-widest text-[#F5F2EB]/80 hover:text-[#C9A45C] transition-colors font-medium"
+              className="text-[11px] xl:text-xs uppercase tracking-widest text-[#F5F2EB]/80 hover:text-[#C9A45C] transition-colors font-medium whitespace-nowrap"
             >
               {link.name}
             </Link>
@@ -67,17 +67,17 @@ export default function Navbar() {
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-3">
           <button
             onClick={() => openWhatsAppDirect()}
-            className="flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-[11px] uppercase tracking-wider font-semibold border border-[#C9A45C]/40 rounded text-[#C9A45C] hover:bg-[#C9A45C]/10 transition-colors whitespace-nowrap"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>WhatsApp</span>
+            <span className="hidden xl:inline">WhatsApp</span>
           </button>
           <Link
             href="/booking"
-            className="flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A] transition-colors shadow-lg shadow-[#C9A45C]/20"
+            className="flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-wider font-bold bg-[#C9A45C] text-black rounded hover:bg-[#E5C78A] transition-colors shadow-lg shadow-[#C9A45C]/20 whitespace-nowrap"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Book Now</span>
