@@ -17,10 +17,10 @@ export default function Footer() {
                 <Scissors className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-widest text-[#F5F2EB] block leading-tight mb-0.5">
+                <span className="font-serif text-xs sm:text-sm font-bold tracking-widest text-[#F5F2EB] block leading-tight mb-0.5">
                   THE GENTLEMEN&apos;S CLUB
                 </span>
-                <span className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#C9A45C] uppercase block leading-tight">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.25em] text-[#C9A45C] uppercase block leading-tight">
                   Luxury Barbershop
                 </span>
               </div>

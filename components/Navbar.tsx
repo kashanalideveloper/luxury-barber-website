@@ -51,10 +51,10 @@ export default function Navbar() {
             <Scissors className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <span className="font-serif text-sm sm:text-base lg:text-lg font-bold tracking-widest text-[#F5F2EB] block whitespace-nowrap">
+            <span className="font-serif text-xs sm:text-sm font-bold tracking-widest text-[#F5F2EB] block whitespace-nowrap">
               THE GENTLEMEN&apos;S CLUB
             </span>
-            <span className="text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] text-[#C9A45C] uppercase block whitespace-nowrap">
+            <span className="text-[8px] sm:text-[9px] tracking-[0.2em] text-[#C9A45C] uppercase block whitespace-nowrap">
               Luxury Barbershop
             </span>
           </div>
@@ -105,7 +105,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Fullscreen Overlay from Right with Fade-in & Slide-in */}
       <div
-        className={`lg:hidden fixed inset-0 z-50 bg-[#080808]/98 backdrop-blur-2xl transition-all duration-300 ease-in-out flex flex-col justify-between px-8 py-10 ${
+        className={`lg:hidden fixed inset-0 z-[100] h-screen w-screen bg-[#080808] backdrop-blur-2xl transition-all duration-300 ease-in-out flex flex-col justify-between px-6 py-8 overflow-y-auto ${
           mobileMenuOpen ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-full pointer-events-none'
         }`}
       >
