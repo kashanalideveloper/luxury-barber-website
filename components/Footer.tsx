@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Scissors, Phone, MapPin, Clock, Instagram, Facebook, Twitter } from 'lucide-react';
