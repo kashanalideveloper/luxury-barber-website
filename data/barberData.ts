@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
     price: 5,
     duration: '45 min',
     description: 'Expert beard shaping, line cleanup with straight razor, trimming to desired length, and conditioning with organic beard oil and balm.',
-    image: '/images/barber1.jpg',
+    image: '/images/gallery1.jpg',
   },
   {
     id: 'executive-package',
@@ -179,7 +179,7 @@ export const GALLERY: GalleryItem[] = [
     id: 'g4',
     title: 'Sculpted Beard & Mustache Styling',
     category: 'beard',
-    image: '/images/barber1.jpg',
+    image: '/images/hero.jpg',
     barber: 'Julian Vance',
   },
   {
