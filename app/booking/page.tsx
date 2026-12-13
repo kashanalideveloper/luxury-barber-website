@@ -1,21 +1,20 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { SERVICES, BARBERS, Service, Barber } from '@/data/barberData';
 import { openWhatsAppBooking } from '@/utils/whatsapp';
-import { Scissors, Calendar as CalendarIcon, Clock, User, CheckCircle, ArrowRight, ArrowLeft, Phone } from 'lucide-react';
+import { Scissors, Phone, CheckCircle } from 'lucide-react';
 
 function BookingContent() {
   const searchParams = useSearchParams();
   const preselectedServiceId = searchParams.get('service');
   const preselectedBarberId = searchParams.get('barber');
 
-  const [step, setStep] = useState<number>(1);
-  const [selectedService, setSelectedService] = useState<Service | null>(
+  const [selectedService, setSelectedService] = useState<Service>(
     SERVICES.find((s) => s.id === preselectedServiceId) || SERVICES[0]
   );
-  const [selectedBarber, setSelectedBarber] = useState<Barber | null>(
+  const [selectedBarber, setSelectedBarber] = useState<Barber>(
     BARBERS.find((b) => b.id === preselectedBarberId) || BARBERS[0]
   );
   const [selectedDate, setSelectedDate] = useState<string>('2026-12-15');
@@ -31,23 +30,13 @@ function BookingContent() {
     '01:30 PM', '02:30 PM', '03:30 PM', '05:00 PM', '06:30 PM'
   ];
 
-  const handleNext = () => {
-    if (step === 5) {
-      if (!customerName.trim() || !customerPhone.trim()) {
-        setFormError('Please enter your full name and phone number.');
-        return;
-      }
-      setFormError('');
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customerName.trim() || !customerPhone.trim()) {
+      setFormError('Please enter your full name and phone number.');
+      return;
     }
-    setStep((prev) => Math.min(prev + 1, 6));
-  };
-
-  const handlePrev = () => {
-    setStep((prev) => Math.max(prev - 1, 1));
-  };
-
-  const handleWhatsAppSubmit = () => {
-    if (!selectedService || !selectedBarber) return;
+    setFormError('');
     openWhatsAppBooking({
       serviceName: selectedService.name,
       barberName: selectedBarber.name,
@@ -61,278 +50,164 @@ function BookingContent() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col min-h-screen py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="text-center py-8">
+      <div className="text-center mb-12">
         <span className="text-[#C9A45C] uppercase tracking-[0.3em] text-xs font-bold block mb-2">
           Concierge Reservation
         </span>
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#F5F2EB]">
-          Online Booking Experience
+        <h1 className="font-serif text-4xl sm:text-6xl font-bold text-[#F5F2EB] mb-3">
+          Book Your Appointment
         </h1>
-        <p className="text-sm text-[#999999] mt-2">
-          Select your service, master barber, appointment time, and connect instantly via WhatsApp.
+        <p className="text-sm text-[#999999] max-w-xl mx-auto">
+          Choose your preferred service, master barber, date and time, and confirm instantly via WhatsApp.
         </p>
       </div>
 
-      {/* Progress Steps */}
-      {!isConfirmed && (
-        <div className="grid grid-cols-6 gap-2 mb-10">
-          {[1, 2, 3, 4, 5, 6].map((s) => (
-            <div
-              key={s}
-              className={`h-1.5 rounded-full transition-colors ${
-                step >= s ? 'bg-[#C9A45C]' : 'bg-zinc-800'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Main Card */}
       <div className="bg-[#111111] p-8 sm:p-12 rounded-lg border border-[#C9A45C]/30 shadow-2xl">
         {!isConfirmed ? (
-          <>
-            {/* Step 1: Select Service */}
-            {step === 1 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB] flex items-center gap-2">
-                  <Scissors className="w-5 h-5 text-[#C9A45C]" />
-                  <span>1. Select Your Service</span>
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {SERVICES.map((service) => (
-                    <div
-                      key={service.id}
-                      onClick={() => setSelectedService(service)}
-                      className={`p-5 rounded-lg border cursor-pointer transition-all flex flex-col justify-between gap-4 ${
-                        selectedService?.id === service.id
-                          ? 'border-[#C9A45C] bg-[#C9A45C]/10 shadow-lg'
-                          : 'border-zinc-800 bg-[#0c0c0c] hover:border-[#C9A45C]/50'
-                      }`}
-                    >
-                      <div className="flex justify-between items-start">
-                        <h3 className="font-serif text-lg font-bold text-[#F5F2EB]">{service.name}</h3>
-                        <span className="text-[#C9A45C] font-bold">${service.price}</span>
-                      </div>
-                      <p className="text-xs text-[#999999]">{service.description}</p>
-                      <span className="text-[11px] text-[#C9A45C] uppercase tracking-wider">{service.duration}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+          <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            {/* 1. Service Selection */}
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                1. Select Service
+              </label>
+              <select
+                value={selectedService.id}
+                onChange={(e) => {
+                  const s = SERVICES.find((item) => item.id === e.target.value);
+                  if (s) setSelectedService(s);
+                }}
+                className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none cursor-pointer"
+              >
+                {SERVICES.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} — ${s.price} ({s.duration})
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            {/* Step 2: Select Barber */}
-            {step === 2 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB] flex items-center gap-2">
-                  <User className="w-5 h-5 text-[#C9A45C]" />
-                  <span>2. Select Your Master Barber</span>
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {BARBERS.map((barber) => (
-                    <div
-                      key={barber.id}
-                      onClick={() => setSelectedBarber(barber)}
-                      className={`p-5 rounded-lg border cursor-pointer transition-all flex items-center gap-4 ${
-                        selectedBarber?.id === barber.id
-                          ? 'border-[#C9A45C] bg-[#C9A45C]/10 shadow-lg'
-                          : 'border-zinc-800 bg-[#0c0c0c] hover:border-[#C9A45C]/50'
-                      }`}
-                    >
-                      <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 border border-[#C9A45C]/40">
-                        <img src={barber.image} alt={barber.name} className="object-cover w-full h-full" />
-                      </div>
-                      <div>
-                        <h3 className="font-serif text-lg font-bold text-[#F5F2EB]">{barber.name}</h3>
-                        <p className="text-xs text-[#C9A45C] uppercase tracking-wider">{barber.role}</p>
-                        <p className="text-[11px] text-[#999999] mt-1">{barber.experience}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* 2. Barber Selection */}
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                2. Select Master Barber
+              </label>
+              <select
+                value={selectedBarber.id}
+                onChange={(e) => {
+                  const b = BARBERS.find((item) => item.id === e.target.value);
+                  if (b) setSelectedBarber(b);
+                }}
+                className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none cursor-pointer"
+              >
+                {BARBERS.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name} ({b.role})
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            {/* Step 3: Select Date */}
-            {step === 3 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB] flex items-center gap-2">
-                  <CalendarIcon className="w-5 h-5 text-[#C9A45C]" />
-                  <span>3. Select Appointment Date</span>
-                </h2>
-                <p className="text-xs text-[#999999]">Choose your preferred date (Demo availability):</p>
+            {/* 3. Date & Time */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                  3. Select Date
+                </label>
                 <input
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="bg-[#0c0c0c] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none"
+                  className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none cursor-pointer"
+                  required
                 />
               </div>
-            )}
-
-            {/* Step 4: Select Time */}
-            {step === 4 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB] flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#C9A45C]" />
-                  <span>4. Select Available Time Slot</span>
-                </h2>
-                <div className="grid grid-cols-3 gap-3">
-                  {timeSlots.map((time) => (
-                    <button
-                      key={time}
-                      onClick={() => setSelectedTime(time)}
-                      className={`py-3 rounded text-xs uppercase tracking-wider font-semibold border transition-all ${
-                        selectedTime === time
-                          ? 'border-[#C9A45C] bg-[#C9A45C] text-black font-bold'
-                          : 'border-zinc-800 bg-[#0c0c0c] text-[#F5F2EB] hover:border-[#C9A45C]/50'
-                      }`}
-                    >
-                      {time}
-                    </button>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                  4. Select Time Slot
+                </label>
+                <select
+                  value={selectedTime}
+                  onChange={(e) => setSelectedTime(e.target.value)}
+                  className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none cursor-pointer"
+                >
+                  {timeSlots.map((t) => (
+                    <option key={t} value={t}>{t}</option>
                   ))}
-                </div>
+                </select>
               </div>
-            )}
-
-            {/* Step 5: Customer Details */}
-            {step === 5 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB] flex items-center gap-2">
-                  <User className="w-5 h-5 text-[#C9A45C]" />
-                  <span>5. Your Contact Information</span>
-                </h2>
-                {formError && (
-                  <p className="text-xs text-red-400 bg-red-950/30 border border-red-900/50 p-3 rounded">{formError}</p>
-                )}
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <label className="block text-xs uppercase tracking-widest text-[#999999] mb-2">Full Name *</label>
-                    <input
-                      type="text"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="e.g. Arthur Pendelton"
-                      className="w-full bg-[#0c0c0c] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs uppercase tracking-widest text-[#999999] mb-2">Phone Number (WhatsApp) *</label>
-                    <input
-                      type="tel"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="e.g. +1 (555) 987-6543"
-                      className="w-full bg-[#0c0c0c] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs uppercase tracking-widest text-[#999999] mb-2">Additional Notes / Requests (Optional)</label>
-                    <textarea
-                      value={customerNotes}
-                      onChange={(e) => setCustomerNotes(e.target.value)}
-                      placeholder="e.g. Low skin fade, prefer espresso upon arrival"
-                      rows={3}
-                      className="w-full bg-[#0c0c0c] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none resize-none"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Step 6: Review & Send WhatsApp */}
-            {step === 6 && (
-              <div className="flex flex-col gap-6">
-                <h2 className="font-serif text-2xl font-bold text-[#F5F2EB]">
-                  6. Review Your Reservation
-                </h2>
-                <div className="bg-[#0c0c0c] p-6 rounded-lg border border-zinc-800 flex flex-col gap-4">
-                  <div className="flex justify-between border-b border-zinc-900 pb-3">
-                    <span className="text-xs text-[#999999] uppercase">Service</span>
-                    <span className="font-serif font-bold text-[#F5F2EB]">{selectedService?.name} (${selectedService?.price})</span>
-                  </div>
-                  <div className="flex justify-between border-b border-zinc-900 pb-3">
-                    <span className="text-xs text-[#999999] uppercase">Master Barber</span>
-                    <span className="font-serif font-bold text-[#F5F2EB]">{selectedBarber?.name}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-zinc-900 pb-3">
-                    <span className="text-xs text-[#999999] uppercase">Date & Time</span>
-                    <span className="font-serif font-bold text-[#C9A45C]">{selectedDate} at {selectedTime}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-zinc-900 pb-3">
-                    <span className="text-xs text-[#999999] uppercase">Client Name</span>
-                    <span className="font-serif font-bold text-[#F5F2EB]">{customerName}</span>
-                  </div>
-                  <div className="flex justify-between pb-1">
-                    <span className="text-xs text-[#999999] uppercase">Phone</span>
-                    <span className="font-serif font-bold text-[#F5F2EB]">{customerPhone}</span>
-                  </div>
-                  {customerNotes && (
-                    <div className="flex justify-between pt-3 border-t border-zinc-900">
-                      <span className="text-xs text-[#999999] uppercase">Notes</span>
-                      <span className="text-xs text-[#F5F2EB] italic">{customerNotes}</span>
-                    </div>
-                  )}
-                </div>
-                <div className="bg-[#25D366]/10 border border-[#25D366]/30 p-4 rounded text-xs text-[#F5F2EB] leading-relaxed">
-                  ℹ️ *Note:* Clicking below will open WhatsApp with your pre-filled reservation details. Please review and press Send to submit your request to our concierge.
-                </div>
-              </div>
-            )}
-
-            {/* Navigation buttons */}
-            <div className="flex items-center justify-between pt-8 mt-8 border-t border-zinc-900">
-              {step > 1 ? (
-                <button
-                  onClick={handlePrev}
-                  className="flex items-center gap-2 px-6 py-3 border border-zinc-800 rounded text-xs uppercase tracking-widest text-[#999999] hover:text-[#F5F2EB]"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back</span>
-                </button>
-              ) : <div />}
-
-              {step < 6 ? (
-                <button
-                  onClick={handleNext}
-                  className="flex items-center gap-2 px-8 py-3 bg-[#C9A45C] text-black font-bold text-xs uppercase tracking-widest rounded hover:bg-[#E5C78A]"
-                >
-                  <span>Continue</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              ) : (
-                <button
-                  onClick={handleWhatsAppSubmit}
-                  className="flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold text-xs uppercase tracking-widest rounded hover:bg-[#20ba5a] shadow-xl"
-                >
-                  <Phone className="w-4 h-4 fill-current" />
-                  <span>Send via WhatsApp</span>
-                </button>
-              )}
             </div>
-          </>
+
+            {/* 4. Personal Details */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                  Your Full Name *
+                </label>
+                <input
+                  type="text"
+                  placeholder="Charles Sterling"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                  Phone Number *
+                </label>
+                <input
+                  type="tel"
+                  placeholder="+1 (555) 123-4567"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-[#C9A45C] font-bold mb-3">
+                Additional Notes (Optional)
+              </label>
+              <textarea
+                placeholder="Specific requests or preferences..."
+                rows={3}
+                value={customerNotes}
+                onChange={(e) => setCustomerNotes(e.target.value)}
+                className="w-full bg-[#080808] border border-zinc-800 rounded px-4 py-3 text-[#F5F2EB] text-sm focus:border-[#C9A45C] focus:outline-none resize-none"
+              />
+            </div>
+
+            {formError && (
+              <p className="text-red-500 text-xs font-semibold">{formError}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-4 bg-[#C9A45C] text-black font-bold uppercase tracking-widest text-xs rounded hover:bg-[#E5C78A] transition-all shadow-xl shadow-[#C9A45C]/20 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Confirm & Send via WhatsApp</span>
+            </button>
+          </form>
         ) : (
-          /* Confirmation Screen */
-          <div className="flex flex-col items-center text-center gap-6 py-8">
-            <div className="w-16 h-16 rounded-full bg-[#25D366]/20 border border-[#25D366]/50 flex items-center justify-center text-[#25D366]">
+          <div className="text-center py-12 flex flex-col items-center gap-6">
+            <div className="w-16 h-16 rounded-full bg-[#25D366]/20 border border-[#25D366] flex items-center justify-center text-[#25D366]">
               <CheckCircle className="w-8 h-8" />
             </div>
-            <h2 className="font-serif text-3xl font-bold text-[#F5F2EB]">
-              WhatsApp Concierge Opened
-            </h2>
-            <p className="max-w-md text-sm text-[#999999] leading-relaxed">
-              Your pre-filled booking details have been generated for WhatsApp. Please press <strong className="text-white">Send</strong> in WhatsApp to finalize your appointment request with our team.
+            <h2 className="font-serif text-3xl font-bold text-[#F5F2EB]">Booking Request Ready!</h2>
+            <p className="text-sm text-[#999999] max-w-md">
+              Your pre-filled WhatsApp message has been generated. Send it to our concierge to finalize your appointment.
             </p>
             <button
-              onClick={() => {
-                setIsConfirmed(false);
-                setStep(1);
-              }}
-              className="mt-4 px-6 py-3 bg-[#C9A45C] text-black text-xs font-bold uppercase tracking-widest rounded hover:bg-[#E5C78A]"
+              onClick={() => setIsConfirmed(false)}
+              className="px-6 py-3 bg-[#C9A45C] text-black text-xs font-bold uppercase tracking-widest rounded hover:bg-[#E5C78A] cursor-pointer"
             >
-              Make Another Booking
+              Book Another Appointment
             </button>
           </div>
         )}
@@ -343,7 +218,7 @@ function BookingContent() {
 
 export default function BookingPage() {
   return (
-    <Suspense fallback={<div className="text-center py-24 text-[#C9A45C]">Loading Booking Experience...</div>}>
+    <Suspense fallback={<div className="py-24 text-center text-[#999999]">Loading booking...</div>}>
       <BookingContent />
     </Suspense>
   );
