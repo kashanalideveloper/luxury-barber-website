@@ -42,7 +42,7 @@ export default function ContactPage() {
 
       {/* Content Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
           {/* Contact Details & Info */}
           <div className="flex flex-col gap-8">
             <div className="bg-[#111111] p-8 rounded-lg border border-[#C9A45C]/20 shadow-xl flex flex-col gap-6">
@@ -54,7 +54,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <strong className="text-[#F5F2EB] block mb-1">Sanctuary Address</strong>
-                    <span>742 Evergreen Terrace, Suite 100, Luxury District, Beverly Hills, CA</span>
+                    <span>Main Bazar, Kot Moman, Sargodha, Pakistan</span>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">

@@ -85,7 +85,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-4 text-sm text-[#999999]">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
-                <span>742 Evergreen Terrace, Suite 100, Luxury District, Beverly Hills, CA</span>
+                <span>Main Bazar, Kot Moman, Sargodha, Pakistan</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-[#C9A45C] shrink-0" />

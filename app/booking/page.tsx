@@ -17,7 +17,7 @@ function BookingContent() {
   const [selectedBarber, setSelectedBarber] = useState<Barber>(
     BARBERS.find((b) => b.id === preselectedBarberId) || BARBERS[0]
   );
-  const [selectedDate, setSelectedDate] = useState<string>('2026-12-15');
+  const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [selectedTime, setSelectedTime] = useState<string>('10:00 AM');
   const [customerName, setCustomerName] = useState<string>('');
   const [customerPhone, setCustomerPhone] = useState<string>('');
