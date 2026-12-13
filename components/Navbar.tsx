@@ -70,7 +70,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-xs xl:text-sm uppercase tracking-widest transition-colors font-medium whitespace-nowrap cursor-pointer ${
+                className={`text-[11px] xl:text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap cursor-pointer ${
                   isActive ? 'text-[#C9A45C] font-semibold' : 'text-[#F5F2EB]/90 hover:text-[#C9A45C]'
                 }`}
               >

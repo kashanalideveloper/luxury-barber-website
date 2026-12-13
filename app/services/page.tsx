@@ -42,7 +42,7 @@ export default function ServicesPage() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 rounded text-xs uppercase tracking-wider font-semibold transition-all ${
+              className={`px-5 py-2.5 rounded text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                 activeCategory === cat.id
                   ? 'bg-[#C9A45C] text-black shadow-lg shadow-[#C9A45C]/20'
                   : 'bg-[#111111] border border-[#C9A45C]/30 text-[#F5F2EB] hover:border-[#C9A45C]'
